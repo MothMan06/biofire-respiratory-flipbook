@@ -1,0 +1,145 @@
+/* ============================================================
+   style.css — Flipbook visual styles
+   Phase 3: layout, dark bg, arrows, shadows, counter
+   Phase 4: responsive / mobile rules (see bottom)
+   ============================================================ */
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Root shell ─────────────────────────────────────────────── */
+html, body {
+  width: 100%;
+  height: 650px;
+  overflow: hidden;
+  background: #1e1e1e;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* ── Flipbook wrapper (arrows + canvas) ─────────────────────── */
+#flipbook-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1012px;
+  padding: 0 4px;
+  flex: 1 1 auto;
+}
+
+/* ── StPageFlip canvas container ────────────────────────────── */
+#flipbook {
+  /* Drop shadow around the entire book spread */
+  filter: drop-shadow(0 6px 32px rgba(0, 0, 0, 0.7));
+  flex-shrink: 0;
+}
+
+/* ── Page and image styling ──────────────────────────────────── */
+.page {
+  overflow: hidden;
+  background: #fff; /* white base while image loads */
+}
+
+.page-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.page-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ── Navigation arrow buttons ───────────────────────────────── */
+#btn-prev,
+#btn-next {
+  flex-shrink: 0;
+  width: 40px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, opacity 0.18s ease;
+  user-select: none;
+  z-index: 10;
+}
+
+#btn-prev { margin-right: 8px; }
+#btn-next { margin-left:  8px; }
+
+#btn-prev:hover,
+#btn-next:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+#btn-prev:disabled,
+#btn-next:disabled {
+  opacity: 0.18;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ── Page counter ───────────────────────────────────────────── */
+#page-counter {
+  width: 100%;
+  max-width: 1012px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  padding: 10px 0 8px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* ============================================================
+   Phase 4 — Responsive / mobile rules
+   ============================================================ */
+
+@media (max-width: 639px) {
+
+  /* Tighten the side padding on narrow screens */
+  #flipbook-wrapper {
+    padding: 0 2px;
+  }
+
+  /* Reduce arrow button margins so the book gets maximum width */
+  #btn-prev { margin-right: 4px; }
+  #btn-next { margin-left:  4px; }
+
+  /* Slightly smaller arrow buttons on mobile */
+  #btn-prev,
+  #btn-next {
+    width: 32px;
+    height: 52px;
+    font-size: 1.6rem;
+  }
+
+}
